@@ -82,12 +82,36 @@ class DrivesApiTest extends TestCase
     }
 
     /**
+     * Test case for createDriveBeta
+     *
+     * Alias for creating a drive with '/v1.0/drives', but the new drive is returned in the v1beta1 format, with grantedToV2 and unified role IDs in its permissions.
+     *
+     */
+    public function testCreateDriveBeta()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for deleteDrive
      *
      * Delete a specific space.
      *
      */
     public function testDeleteDrive()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteDriveBeta
+     *
+     * Alias for deleting a drive with '/v1.0/drives/{drive-id}'.
+     *
+     */
+    public function testDeleteDriveBeta()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -106,12 +130,36 @@ class DrivesApiTest extends TestCase
     }
 
     /**
+     * Test case for getDriveBeta
+     *
+     * Alias for '/v1.0/drives/{drive-id}', but the drive is returned in the v1beta1 format, with grantedToV2 and unified role IDs in its permissions.
+     *
+     */
+    public function testGetDriveBeta()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for updateDrive
      *
      * Update the drive.
      *
      */
     public function testUpdateDrive()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateDriveBeta
+     *
+     * Alias for updating a drive with '/v1.0/drives/{drive-id}', but the updated drive is returned in the v1beta1 format, with grantedToV2 and unified role IDs in its permissions.
+     *
+     */
+    public function testUpdateDriveBeta()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
