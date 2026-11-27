@@ -31,6 +31,7 @@ docs/Api/SearchApi.md
 docs/Api/TagsApi.md
 docs/Api/UserApi.md
 docs/Api/UserAppRoleAssignmentApi.md
+docs/Api/UserDriveApi.md
 docs/Api/UserPhotoApi.md
 docs/Api/UserTeamworkApi.md
 docs/Api/UsersApi.md
@@ -174,6 +175,7 @@ src/Api/SearchApi.php
 src/Api/TagsApi.php
 src/Api/UserApi.php
 src/Api/UserAppRoleAssignmentApi.php
+src/Api/UserDriveApi.php
 src/Api/UserPhotoApi.php
 src/Api/UserTeamworkApi.php
 src/Api/UsersApi.php
@@ -321,6 +323,7 @@ tests/Api/SearchApiTest.php
 tests/Api/TagsApiTest.php
 tests/Api/UserApiTest.php
 tests/Api/UserAppRoleAssignmentApiTest.php
+tests/Api/UserDriveApiTest.php
 tests/Api/UserPhotoApiTest.php
 tests/Api/UserTeamworkApiTest.php
 tests/Api/UsersApiTest.php

@@ -185,6 +185,7 @@ Class | Method | HTTP request | Description
 *UserAppRoleAssignmentApi* | [**userCreateAppRoleAssignments**](docs/Api/UserAppRoleAssignmentApi.md#usercreateapproleassignments) | **POST** /v1.0/users/{user-id}/appRoleAssignments | Grant an appRoleAssignment to a user
 *UserAppRoleAssignmentApi* | [**userDeleteAppRoleAssignments**](docs/Api/UserAppRoleAssignmentApi.md#userdeleteapproleassignments) | **DELETE** /v1.0/users/{user-id}/appRoleAssignments/{appRoleAssignment-id} | Delete the appRoleAssignment from a user
 *UserAppRoleAssignmentApi* | [**userListAppRoleAssignments**](docs/Api/UserAppRoleAssignmentApi.md#userlistapproleassignments) | **GET** /v1.0/users/{user-id}/appRoleAssignments | Get appRoleAssignments from a user
+*UserDriveApi* | [**getUserDrive**](docs/Api/UserDriveApi.md#getuserdrive) | **GET** /v1.0/users/{user-id}/drive | Get a user&#39;s drive.
 *UserPhotoApi* | [**getUserPhoto**](docs/Api/UserPhotoApi.md#getuserphoto) | **GET** /v1.0/users/{user-id}/photo/$value | Get the photo of a user
 *UserTeamworkApi* | [**sendActivityNotification**](docs/Api/UserTeamworkApi.md#sendactivitynotification) | **POST** /v1.0/users/{user-id}/teamwork/sendActivityNotification | Send an activity notification to a user
 *UsersApi* | [**createUser**](docs/Api/UsersApi.md#createuser) | **POST** /v1.0/users | Add new entity to users
