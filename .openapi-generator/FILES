@@ -89,6 +89,7 @@ docs/Model/GeohashDefinition.md
 docs/Model/Group.md
 docs/Model/GuestLinkError.md
 docs/Model/GuestLinkRenewRequest.md
+docs/Model/GuestLinkRenewResponse.md
 docs/Model/GuestLinkSessionResponse.md
 docs/Model/GuestLinkVerifyPinRequest.md
 docs/Model/GuestLinkVerifyTokenRequest.md
@@ -237,6 +238,7 @@ src/Model/GeohashDefinition.php
 src/Model/Group.php
 src/Model/GuestLinkError.php
 src/Model/GuestLinkRenewRequest.php
+src/Model/GuestLinkRenewResponse.php
 src/Model/GuestLinkSessionResponse.php
 src/Model/GuestLinkVerifyPinRequest.php
 src/Model/GuestLinkVerifyTokenRequest.php
@@ -381,6 +383,7 @@ tests/Model/GeohashDefinitionTest.php
 tests/Model/GroupTest.php
 tests/Model/GuestLinkErrorTest.php
 tests/Model/GuestLinkRenewRequestTest.php
+tests/Model/GuestLinkRenewResponseTest.php
 tests/Model/GuestLinkSessionResponseTest.php
 tests/Model/GuestLinkVerifyPinRequestTest.php
 tests/Model/GuestLinkVerifyTokenRequestTest.php

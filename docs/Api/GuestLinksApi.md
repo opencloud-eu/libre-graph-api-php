@@ -72,7 +72,7 @@ void (empty response body)
 ## `renewGuestLink()`
 
 ```php
-renewGuestLink($guest_link_renew_request)
+renewGuestLink($guest_link_renew_request): \OpenAPI\Client\Model\GuestLinkRenewResponse
 ```
 
 Renew a guest link
@@ -102,7 +102,8 @@ $apiInstance = new OpenAPI\Client\Api\GuestLinksApi(
 $guest_link_renew_request = {"permissionId":"d14f9f65-2e9b-4fd6-bf6b-6748f229f2a2"}; // \OpenAPI\Client\Model\GuestLinkRenewRequest
 
 try {
-    $apiInstance->renewGuestLink($guest_link_renew_request);
+    $result = $apiInstance->renewGuestLink($guest_link_renew_request);
+    print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling GuestLinksApi->renewGuestLink: ', $e->getMessage(), PHP_EOL;
 }
@@ -116,7 +117,7 @@ try {
 
 ### Return type
 
-void (empty response body)
+[**\OpenAPI\Client\Model\GuestLinkRenewResponse**](../Model/GuestLinkRenewResponse.md)
 
 ### Authorization
 
