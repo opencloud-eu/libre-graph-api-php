@@ -370,7 +370,7 @@ class AggregationOption implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets size
      *
-     * @param int|null $size The number of `searchBucket` resources to be returned. This is optional and only applies to terms and geohash aggregations. For terms aggregations it combines with `bucketDefinition.sortBy` and `bucketDefinition.isDescending` to produce the top N results by count or key; for geohash aggregations it limits the buckets to the top N cells by count. When not specified, all buckets are returned.
+     * @param int|null $size The number of `searchBucket` resources to be returned. This is optional and only applies to terms and geohash aggregations. For terms aggregations it combines with `bucketDefinition.sortBy` and `bucketDefinition.isDescending` to produce the top N results by count or key; for geohash aggregations it limits the buckets to the top N cells by count. When not specified, all buckets are returned.  The server limits how many buckets one request may produce, all aggregations and nesting levels counted. The limit is checked before `size` trims the buckets, so a small `size` does not avoid it. A request above the limit is rejected with `invalidRequest`; narrow the query or the aggregations instead.
      *
      * @return $this
      */
