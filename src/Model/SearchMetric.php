@@ -36,7 +36,7 @@ use OpenAPI\Client\ObjectSerializer;
 /**
  * SearchMetric Class Doc Comment
  *
- * @description The result of a metric aggregation, the counterpart of &#x60;buckets&#x60; for aggregations requested with a &#x60;@libre.graph.metricDefinition&#x60;. Absent for terms, range and geohash aggregations. Libregraph extension not present in MS Graph.
+ * @description The result of a metric aggregation, the counterpart of &#x60;buckets&#x60; for aggregations requested with a &#x60;@libre.graph.metricDefinition&#x60;. Absent for terms, range and geohash aggregations. Carries neither &#x60;value&#x60; nor &#x60;valueDateTime&#x60; when no match has a value. Libregraph extension not present in MS Graph.
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,7 +60,8 @@ class SearchMetric implements ModelInterface, ArrayAccess, JsonSerializable
       */
     protected static array $openAPITypes = [
         'kind' => 'string',
-        'value' => 'float'
+        'value' => 'float',
+        'value_date_time' => '\DateTime'
     ];
 
     /**
@@ -70,7 +71,8 @@ class SearchMetric implements ModelInterface, ArrayAccess, JsonSerializable
       */
     protected static array $openAPIFormats = [
         'kind' => null,
-        'value' => 'double'
+        'value' => 'double',
+        'value_date_time' => 'date-time'
     ];
 
     /**
@@ -80,7 +82,8 @@ class SearchMetric implements ModelInterface, ArrayAccess, JsonSerializable
       */
     protected static array $openAPINullables = [
         'kind' => false,
-        'value' => false
+        'value' => false,
+        'value_date_time' => false
     ];
 
     /**
@@ -170,7 +173,8 @@ class SearchMetric implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $attributeMap = [
         'kind' => 'kind',
-        'value' => 'value'
+        'value' => 'value',
+        'value_date_time' => 'valueDateTime'
     ];
 
     /**
@@ -180,7 +184,8 @@ class SearchMetric implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $setters = [
         'kind' => 'setKind',
-        'value' => 'setValue'
+        'value' => 'setValue',
+        'value_date_time' => 'setValueDateTime'
     ];
 
     /**
@@ -190,7 +195,8 @@ class SearchMetric implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $getters = [
         'kind' => 'getKind',
-        'value' => 'getValue'
+        'value' => 'getValue',
+        'value_date_time' => 'getValueDateTime'
     ];
 
     /**
@@ -270,6 +276,7 @@ class SearchMetric implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('value', $data ?? [], null);
+        $this->setIfExists('value_date_time', $data ?? [], null);
     }
 
     /**
@@ -373,7 +380,7 @@ class SearchMetric implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets value
      *
-     * @param float|null $value The scalar result of the metric.
+     * @param float|null $value The scalar result of the metric. Absent for a date field, see `valueDateTime`.
      *
      * @return $this
      */
@@ -383,6 +390,33 @@ class SearchMetric implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable value cannot be null');
         }
         $this->container['value'] = $value;
+
+        return $this;
+    }
+
+    /**
+     * Gets value_date_time
+     *
+     * @return \DateTime|null
+     */
+    public function getValueDateTime(): ?\DateTime
+    {
+        return $this->container['value_date_time'];
+    }
+
+    /**
+     * Sets value_date_time
+     *
+     * @param \DateTime|null $value_date_time The result of the metric on a date field, truncated to milliseconds.
+     *
+     * @return $this
+     */
+    public function setValueDateTime(?\DateTime $value_date_time): static
+    {
+        if (is_null($value_date_time)) {
+            throw new InvalidArgumentException('non-nullable value_date_time cannot be null');
+        }
+        $this->container['value_date_time'] = $value_date_time;
 
         return $this;
     }

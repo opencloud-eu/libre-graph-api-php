@@ -32,7 +32,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * SearchMetricTest Class Doc Comment
  *
- * @description The result of a metric aggregation, the counterpart of &#x60;buckets&#x60; for aggregations requested with a &#x60;@libre.graph.metricDefinition&#x60;. Absent for terms, range and geohash aggregations. Libregraph extension not present in MS Graph.
+ * @description The result of a metric aggregation, the counterpart of &#x60;buckets&#x60; for aggregations requested with a &#x60;@libre.graph.metricDefinition&#x60;. Absent for terms, range and geohash aggregations. Carries neither &#x60;value&#x60; nor &#x60;valueDateTime&#x60; when no match has a value. Libregraph extension not present in MS Graph.
  * @package     OpenAPI\Client
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -90,6 +90,15 @@ class SearchMetricTest extends TestCase
      * Test attribute "value"
      */
     public function testPropertyValue()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "value_date_time"
+     */
+    public function testPropertyValueDateTime()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
