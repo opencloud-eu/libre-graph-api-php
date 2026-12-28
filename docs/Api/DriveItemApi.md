@@ -10,6 +10,10 @@ All URIs are relative to https://localhost:9200/graph, except if the operation d
 | [**getDriveItemChildren()**](DriveItemApi.md#getDriveItemChildren) | **GET** /v1.0/drives/{drive-id}/items/{item-id}/children | List children of a DriveItem |
 | [**getDriveItemContent()**](DriveItemApi.md#getDriveItemContent) | **GET** /v1beta1/drives/{drive-id}/items/{item-id}/content | Download the content of a DriveItem |
 | [**getDriveItemV1()**](DriveItemApi.md#getDriveItemV1) | **GET** /v1.0/drives/{drive-id}/items/{item-id} | Get a DriveItem. |
+| [**getDriveItemVersion()**](DriveItemApi.md#getDriveItemVersion) | **GET** /v1.0/drives/{drive-id}/items/{item-id}/versions/{version-id} | Get a version of a DriveItem |
+| [**getDriveItemVersionContent()**](DriveItemApi.md#getDriveItemVersionContent) | **GET** /v1.0/drives/{drive-id}/items/{item-id}/versions/{version-id}/content | Download the content of a DriveItem version |
+| [**listDriveItemVersions()**](DriveItemApi.md#listDriveItemVersions) | **GET** /v1.0/drives/{drive-id}/items/{item-id}/versions | List versions of a DriveItem |
+| [**restoreDriveItemVersion()**](DriveItemApi.md#restoreDriveItemVersion) | **POST** /v1.0/drives/{drive-id}/items/{item-id}/versions/{version-id}/restoreVersion | Restore a version of a DriveItem |
 | [**updateDriveItem()**](DriveItemApi.md#updateDriveItem) | **PATCH** /v1beta1/drives/{drive-id}/items/{item-id} | Update a DriveItem. |
 
 
@@ -404,6 +408,275 @@ try {
 ### Return type
 
 [**\OpenAPI\Client\Model\DriveItem**](../Model/DriveItem.md)
+
+### Authorization
+
+[openId](../../README.md#openId), [basicAuth](../../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getDriveItemVersion()`
+
+```php
+getDriveItemVersion($drive_id, $item_id, $version_id, $select): \OpenAPI\Client\Model\DriveItemVersion
+```
+
+Get a version of a DriveItem
+
+Get the metadata of a single version of the file identified by `item-id` in the drive identified by `drive-id`.  Modeled on the MS Graph get driveItemVersion endpoint (https://learn.microsoft.com/en-us/graph/api/driveitemversion-get).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+// Configure HTTP basic authorization: basicAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new OpenAPI\Client\Api\DriveItemApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$drive_id = a0ca6a90-a365-4782-871e-d44447bbc668$a0ca6a90-a365-4782-871e-d44447bbc668; // string | key: id of drive
+$item_id = a0ca6a90-a365-4782-871e-d44447bbc668$a0ca6a90-a365-4782-871e-d44447bbc668!item-id; // string | key: id of item
+$version_id = a0ca6a90-a365-4782-871e-d44447bbc668.REV.2026-09-07T10:15:30.123456789Z; // string | key: id of version. Like MS Graph, the special value `current` addresses the current version of the file.
+$select = ["@microsoft.graph.downloadUrl"]; // string[] | Select additional properties to be returned.
+
+try {
+    $result = $apiInstance->getDriveItemVersion($drive_id, $item_id, $version_id, $select);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DriveItemApi->getDriveItemVersion: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **drive_id** | **string**| key: id of drive | |
+| **item_id** | **string**| key: id of item | |
+| **version_id** | **string**| key: id of version. Like MS Graph, the special value &#x60;current&#x60; addresses the current version of the file. | |
+| **select** | [**string[]**](../Model/string.md)| Select additional properties to be returned. | [optional] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\DriveItemVersion**](../Model/DriveItemVersion.md)
+
+### Authorization
+
+[openId](../../README.md#openId), [basicAuth](../../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getDriveItemVersionContent()`
+
+```php
+getDriveItemVersionContent($drive_id, $item_id, $version_id): \OpenAPI\Client\Model\OdataError
+```
+
+Download the content of a DriveItem version
+
+Download the content of a specific version of the file identified by `item-id` in the drive identified by `drive-id`.  Like the `/content` endpoint of the driveItem itself, the response is a `302 Found` redirecting to a pre-authenticated, short-lived download URL for the version. The redirect target does not require an `Authorization` header. To download a partial range of bytes, apply the `Range` header to the redirect target, not to the `/content` request.  Modeled on the MS Graph get driveItemVersion content endpoint (https://learn.microsoft.com/en-us/graph/api/driveitemversion-get-contents).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+// Configure HTTP basic authorization: basicAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new OpenAPI\Client\Api\DriveItemApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$drive_id = 'drive_id_example'; // string | key: id of drive
+$item_id = 'item_id_example'; // string | key: id of item
+$version_id = 'version_id_example'; // string | key: id of version
+
+try {
+    $result = $apiInstance->getDriveItemVersionContent($drive_id, $item_id, $version_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DriveItemApi->getDriveItemVersionContent: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **drive_id** | **string**| key: id of drive | |
+| **item_id** | **string**| key: id of item | |
+| **version_id** | **string**| key: id of version | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\OdataError**](../Model/OdataError.md)
+
+### Authorization
+
+[openId](../../README.md#openId), [basicAuth](../../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listDriveItemVersions()`
+
+```php
+listDriveItemVersions($drive_id, $item_id, $select): \OpenAPI\Client\Model\CollectionOfDriveItemVersions
+```
+
+List versions of a DriveItem
+
+List the versions of the file identified by `item-id` in the drive identified by `drive-id`. Only driveItem objects with a `file` facet have versions.  Versions are returned in descending order, the most recent version first. Like MS Graph, this endpoint does not support the `$orderby`, `$filter`, `$top` or `$skip` query parameters and the collection is not paginated. The current version of the file is not part of the collection. Use the driveItem itself for the current content and metadata.  Modeled on the MS Graph list driveItem versions endpoint (https://learn.microsoft.com/en-us/graph/api/driveitem-list-versions).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+// Configure HTTP basic authorization: basicAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new OpenAPI\Client\Api\DriveItemApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$drive_id = a0ca6a90-a365-4782-871e-d44447bbc668$a0ca6a90-a365-4782-871e-d44447bbc668; // string | key: id of drive
+$item_id = a0ca6a90-a365-4782-871e-d44447bbc668$a0ca6a90-a365-4782-871e-d44447bbc668!item-id; // string | key: id of item
+$select = ["@microsoft.graph.downloadUrl"]; // string[] | Select additional properties to be returned.
+
+try {
+    $result = $apiInstance->listDriveItemVersions($drive_id, $item_id, $select);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DriveItemApi->listDriveItemVersions: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **drive_id** | **string**| key: id of drive | |
+| **item_id** | **string**| key: id of item | |
+| **select** | [**string[]**](../Model/string.md)| Select additional properties to be returned. | [optional] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\CollectionOfDriveItemVersions**](../Model/CollectionOfDriveItemVersions.md)
+
+### Authorization
+
+[openId](../../README.md#openId), [basicAuth](../../README.md#basicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `restoreDriveItemVersion()`
+
+```php
+restoreDriveItemVersion($drive_id, $item_id, $version_id)
+```
+
+Restore a version of a DriveItem
+
+Restore a previous version of the file identified by `item-id` in the drive identified by `drive-id`. The content of the version becomes the current content of the file. The previously current content is kept as a new version, so restoring never discards data. The restored version itself is removed from the versions collection since it is now the current version of the file.  The request has no body.  Modeled on the MS Graph restore driveItemVersion endpoint (https://learn.microsoft.com/en-us/graph/api/driveitemversion-restore).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+// Configure HTTP basic authorization: basicAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()
+              ->setUsername('YOUR_USERNAME')
+              ->setPassword('YOUR_PASSWORD');
+
+
+$apiInstance = new OpenAPI\Client\Api\DriveItemApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$drive_id = 'drive_id_example'; // string | key: id of drive
+$item_id = 'item_id_example'; // string | key: id of item
+$version_id = 'version_id_example'; // string | key: id of version
+
+try {
+    $apiInstance->restoreDriveItemVersion($drive_id, $item_id, $version_id);
+} catch (Exception $e) {
+    echo 'Exception when calling DriveItemApi->restoreDriveItemVersion: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **drive_id** | **string**| key: id of drive | |
+| **item_id** | **string**| key: id of item | |
+| **version_id** | **string**| key: id of version | |
+
+### Return type
+
+void (empty response body)
 
 ### Authorization
 

@@ -142,6 +142,54 @@ class DriveItemApiTest extends TestCase
     }
 
     /**
+     * Test case for getDriveItemVersion
+     *
+     * Get a version of a DriveItem.
+     *
+     */
+    public function testGetDriveItemVersion()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getDriveItemVersionContent
+     *
+     * Download the content of a DriveItem version.
+     *
+     */
+    public function testGetDriveItemVersionContent()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for listDriveItemVersions
+     *
+     * List versions of a DriveItem.
+     *
+     */
+    public function testListDriveItemVersions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for restoreDriveItemVersion
+     *
+     * Restore a version of a DriveItem.
+     *
+     */
+    public function testRestoreDriveItemVersion()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for updateDriveItem
      *
      * Update a DriveItem..

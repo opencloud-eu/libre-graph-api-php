@@ -54,6 +54,7 @@ docs/Model/CollectionOfActivities.md
 docs/Model/CollectionOfAppRoleAssignments.md
 docs/Model/CollectionOfApplications.md
 docs/Model/CollectionOfClass.md
+docs/Model/CollectionOfDriveItemVersions.md
 docs/Model/CollectionOfDriveItems.md
 docs/Model/CollectionOfDriveItems1.md
 docs/Model/CollectionOfDrives.md
@@ -73,6 +74,7 @@ docs/Model/Drive.md
 docs/Model/DriveItem.md
 docs/Model/DriveItemCreateLink.md
 docs/Model/DriveItemInvite.md
+docs/Model/DriveItemVersion.md
 docs/Model/DriveRecipient.md
 docs/Model/DriveUpdate.md
 docs/Model/EducationClass.md
@@ -203,6 +205,7 @@ src/Model/CollectionOfActivities.php
 src/Model/CollectionOfAppRoleAssignments.php
 src/Model/CollectionOfApplications.php
 src/Model/CollectionOfClass.php
+src/Model/CollectionOfDriveItemVersions.php
 src/Model/CollectionOfDriveItems.php
 src/Model/CollectionOfDriveItems1.php
 src/Model/CollectionOfDrives.php
@@ -222,6 +225,7 @@ src/Model/Drive.php
 src/Model/DriveItem.php
 src/Model/DriveItemCreateLink.php
 src/Model/DriveItemInvite.php
+src/Model/DriveItemVersion.php
 src/Model/DriveRecipient.php
 src/Model/DriveUpdate.php
 src/Model/EducationClass.php
@@ -348,6 +352,7 @@ tests/Model/CollectionOfActivitiesTest.php
 tests/Model/CollectionOfAppRoleAssignmentsTest.php
 tests/Model/CollectionOfApplicationsTest.php
 tests/Model/CollectionOfClassTest.php
+tests/Model/CollectionOfDriveItemVersionsTest.php
 tests/Model/CollectionOfDriveItems1Test.php
 tests/Model/CollectionOfDriveItemsTest.php
 tests/Model/CollectionOfDrives1Test.php
@@ -366,6 +371,7 @@ tests/Model/DeletedTest.php
 tests/Model/DriveItemCreateLinkTest.php
 tests/Model/DriveItemInviteTest.php
 tests/Model/DriveItemTest.php
+tests/Model/DriveItemVersionTest.php
 tests/Model/DriveRecipientTest.php
 tests/Model/DriveTest.php
 tests/Model/DriveUpdateTest.php

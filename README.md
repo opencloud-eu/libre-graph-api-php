@@ -87,6 +87,10 @@ Class | Method | HTTP request | Description
 *DriveItemApi* | [**getDriveItemChildren**](docs/Api/DriveItemApi.md#getdriveitemchildren) | **GET** /v1.0/drives/{drive-id}/items/{item-id}/children | List children of a DriveItem
 *DriveItemApi* | [**getDriveItemContent**](docs/Api/DriveItemApi.md#getdriveitemcontent) | **GET** /v1beta1/drives/{drive-id}/items/{item-id}/content | Download the content of a DriveItem
 *DriveItemApi* | [**getDriveItemV1**](docs/Api/DriveItemApi.md#getdriveitemv1) | **GET** /v1.0/drives/{drive-id}/items/{item-id} | Get a DriveItem.
+*DriveItemApi* | [**getDriveItemVersion**](docs/Api/DriveItemApi.md#getdriveitemversion) | **GET** /v1.0/drives/{drive-id}/items/{item-id}/versions/{version-id} | Get a version of a DriveItem
+*DriveItemApi* | [**getDriveItemVersionContent**](docs/Api/DriveItemApi.md#getdriveitemversioncontent) | **GET** /v1.0/drives/{drive-id}/items/{item-id}/versions/{version-id}/content | Download the content of a DriveItem version
+*DriveItemApi* | [**listDriveItemVersions**](docs/Api/DriveItemApi.md#listdriveitemversions) | **GET** /v1.0/drives/{drive-id}/items/{item-id}/versions | List versions of a DriveItem
+*DriveItemApi* | [**restoreDriveItemVersion**](docs/Api/DriveItemApi.md#restoredriveitemversion) | **POST** /v1.0/drives/{drive-id}/items/{item-id}/versions/{version-id}/restoreVersion | Restore a version of a DriveItem
 *DriveItemApi* | [**updateDriveItem**](docs/Api/DriveItemApi.md#updatedriveitem) | **PATCH** /v1beta1/drives/{drive-id}/items/{item-id} | Update a DriveItem.
 *DrivesApi* | [**createDrive**](docs/Api/DrivesApi.md#createdrive) | **POST** /v1.0/drives | Create a new drive of a specific type
 *DrivesApi* | [**createDriveBeta**](docs/Api/DrivesApi.md#createdrivebeta) | **POST** /v1beta1/drives | Alias for creating a drive with &#39;/v1.0/drives&#39;, but the new drive is returned in the v1beta1 format, with grantedToV2 and unified role IDs in its permissions
@@ -212,6 +216,7 @@ Class | Method | HTTP request | Description
 - [CollectionOfAppRoleAssignments](docs/Model/CollectionOfAppRoleAssignments.md)
 - [CollectionOfApplications](docs/Model/CollectionOfApplications.md)
 - [CollectionOfClass](docs/Model/CollectionOfClass.md)
+- [CollectionOfDriveItemVersions](docs/Model/CollectionOfDriveItemVersions.md)
 - [CollectionOfDriveItems](docs/Model/CollectionOfDriveItems.md)
 - [CollectionOfDriveItems1](docs/Model/CollectionOfDriveItems1.md)
 - [CollectionOfDrives](docs/Model/CollectionOfDrives.md)
@@ -231,6 +236,7 @@ Class | Method | HTTP request | Description
 - [DriveItem](docs/Model/DriveItem.md)
 - [DriveItemCreateLink](docs/Model/DriveItemCreateLink.md)
 - [DriveItemInvite](docs/Model/DriveItemInvite.md)
+- [DriveItemVersion](docs/Model/DriveItemVersion.md)
 - [DriveRecipient](docs/Model/DriveRecipient.md)
 - [DriveUpdate](docs/Model/DriveUpdate.md)
 - [EducationClass](docs/Model/EducationClass.md)
